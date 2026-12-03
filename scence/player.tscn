@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://di51ncj5tx4p0"]
+
+[ext_resource type="Script" uid="uid://11dop3rraqrh" path="res://script/player.gd" id="1_4snmf"]
+[ext_resource type="Texture2D" uid="uid://c5yefef1f2i4n" path="res://sprite/character/Idle.png" id="2_mjc1j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j5vv"]
+atlas = ExtResource("2_mjc1j")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qav0y"]
+atlas = ExtResource("2_mjc1j")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t6g3j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j5vv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qav0y")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmh07"]
+size = Vector2(150, 227)
+
+[node name="Player" type="CharacterBody2D" unique_id=453953980]
+y_sort_enabled = true
+script = ExtResource("1_4snmf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1143392012]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_t6g3j")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.04381953
+offset = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=816418694]
+position = Vector2(5, 7.5)
+shape = SubResource("RectangleShape2D_jmh07")

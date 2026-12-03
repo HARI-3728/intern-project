@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://djwifu0w3ofc3"]
+
+[ext_resource type="Script" uid="uid://dyip3gexnmxp0" path="res://script/main.gd" id="1_nvxgk"]
+[ext_resource type="PackedScene" uid="uid://di51ncj5tx4p0" path="res://scence/player.tscn" id="2_dgimk"]
+[ext_resource type="Script" uid="uid://xcy2rwvgeeb5" path="res://script/control.gd" id="3_dgimk"]
+[ext_resource type="PackedScene" uid="uid://bbiy3elvg8x1t" path="res://scence/enemy.tscn" id="4_26c50"]
+[ext_resource type="PackedScene" uid="uid://co1it1uppth7s" path="res://scence/back.tscn" id="6_3a0b2"]
+[ext_resource type="Script" uid="uid://ci6ye480ca5k4" path="res://script/last.gd" id="7_4lfia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6g3j"]
+size = Vector2(2266, 20)
+
+[node name="Main" type="Node2D" unique_id=1095957338]
+y_sort_enabled = true
+script = ExtResource("1_nvxgk")
+
+[node name="back" parent="." unique_id=931122334 instance=ExtResource("6_3a0b2")]
+tile_map_data = PackedByteArray()
+
+[node name="Player" parent="." unique_id=453953980 instance=ExtResource("2_dgimk")]
+position = Vector2(791, 86)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1755579825]
+position = Vector2(64, -17)
+
+[node name="Control" type="Control" parent="Player/Camera2D" unique_id=1381387603]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -167.0
+offset_top = -450.0
+offset_right = 323.0
+offset_bottom = -376.0
+grow_horizontal = 0
+script = ExtResource("3_dgimk")
+
+[node name="enemy" parent="." unique_id=1691166242 instance=ExtResource("4_26c50")]
+position = Vector2(1315, 89)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1644323372]
+position = Vector2(333, 896)
+script = ExtResource("7_4lfia")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=974745151]
+position = Vector2(358, 0)
+shape = SubResource("RectangleShape2D_t6g3j")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

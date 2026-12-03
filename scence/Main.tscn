@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://djwifu0w3ofc3"]
+
+[ext_resource type="Script" uid="uid://dyip3gexnmxp0" path="res://script/main.gd" id="1_nvxgk"]
+[ext_resource type="PackedScene" uid="uid://di51ncj5tx4p0" path="res://scence/player.tscn" id="2_dgimk"]
+[ext_resource type="Script" uid="uid://xcy2rwvgeeb5" path="res://script/control.gd" id="3_dgimk"]
+[ext_resource type="PackedScene" uid="uid://bbiy3elvg8x1t" path="res://scence/enemy.tscn" id="4_26c50"]
+[ext_resource type="Texture2D" uid="uid://b1qkfn6m1gpog" path="res://sprite/tiles/back-ground.png" id="5_jmh07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6g3j"]
+size = Vector2(2706, 20)
+
+[node name="Main" type="Node2D" unique_id=1095957338]
+y_sort_enabled = true
+script = ExtResource("1_nvxgk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=29606644]
+position = Vector2(1019, 866)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=974745151]
+shape = SubResource("RectangleShape2D_t6g3j")
+
+[node name="enemy" parent="." unique_id=1691166242 instance=ExtResource("4_26c50")]
+position = Vector2(1515, 791)
+
+[node name="Player" parent="." unique_id=453953980 instance=ExtResource("2_dgimk")]
+position = Vector2(625, 729)
+
+[node name="Control" type="Control" parent="Player" unique_id=1381387603]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -103.0
+offset_top = -467.0
+offset_right = 387.0
+offset_bottom = -393.0
+grow_horizontal = 0
+script = ExtResource("3_dgimk")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=499828520]
+position = Vector2(950.99994, 544.5)
+scale = Vector2(0.69377285, 0.7102865)
+texture = ExtResource("5_jmh07")

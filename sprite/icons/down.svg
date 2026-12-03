@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <g id="arrow-icon" stroke="currentColor" color="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270 128 128)">
+    <circle cx="128" cy="128" r="108" />
+    <line x1="68" y1="128" x2="188" y2="128" />
+    <polyline points="110,86 68,128 110,170" />
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Soft Neon Glow matching Nine Sols Nymph Hacking UI -->
+    <filter id="sol-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur1" />
+      <feGaussianBlur stdDeviation="1.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="outer-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark Translucent Circular/Octagonal Backing Disc -->
+  <circle cx="128" cy="128" r="108" fill="#081316" fill-opacity="0.88" />
+
+  <!-- Outer Thin Tech Ring with Cardinal Ticks -->
+  <g stroke="#29e5be" stroke-opacity="0.55" fill="none" filter="url(#outer-glow)">
+    <circle cx="128" cy="128" r="106" stroke-width="2" />
+    <!-- Segmented Inner Arcs -->
+    <circle cx="128" cy="128" r="96" stroke-width="2.5" stroke-dasharray="110 40.8" stroke-dashoffset="55" />
+    <!-- Cardinal Alignment Ticks -->
+    <line x1="128" y1="14" x2="128" y2="26" stroke-width="2.5" />
+    <line x1="128" y1="230" x2="128" y2="242" stroke-width="2.5" />
+    <line x1="14" y1="128" x2="26" y2="128" stroke-width="2.5" />
+    <line x1="230" y1="128" x2="242" y2="128" stroke-width="2.5" />
+  </g>
+
+  <!-- Inner Subtle Diamond Frame (Taopunk Geometric Motif) -->
+  <polygon points="128,36 220,128 128,220 36,128"
+           fill="none" stroke="#29e5be" stroke-width="1.5" stroke-opacity="0.3" />
+
+  <!-- In-Game Styled Sharp Taopunk Directional Arrow (Up) -->
+  <g filter="url(#sol-glow)">
+    <!-- Main Arrowhead & Tapered Tail with Notched Base -->
+    <polygon points="128,58 186,124 150,124 150,188 128,176 106,188 106,124 70,124"
+             fill="#4cf5d2" stroke="#b8fff0" stroke-width="2.5" stroke-linejoin="miter" />
+    <!-- Inner Hollow Cutout Line for Authentic Sci-Fi/Talismans Look -->
+    <polygon points="128,74 166,116 141,116 141,172 128,165 115,172 115,116 90,116"
+             fill="#081316" fill-opacity="0.72" />
+    <!-- Central Core Chevron Accent -->
+    <polygon points="128,88 150,112 135,112 135,156 128,152 121,156 121,112 106,112"
+             fill="#63ffe0" />
+  </g>
+</svg>

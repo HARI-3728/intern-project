@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1c22" />
+      <stop offset="100%" stop-color="#060d10" />
+    </linearGradient>
+    <linearGradient id="gold-trim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2d07e" />
+      <stop offset="100%" stop-color="#a88032" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Hexagonal Frame -->
+  <polygon points="128,14 226,71 226,185 128,242 30,185 30,71"
+           fill="url(#bg-grad)"
+           stroke="url(#gold-trim)"
+           stroke-width="6"
+           stroke-linejoin="miter" />
+
+  <!-- Inner Cyan Tech Border -->
+  <polygon points="128,28 214,78 214,178 128,228 42,178 42,78"
+           fill="none"
+           stroke="#2ee6d6"
+           stroke-width="2"
+           stroke-opacity="0.7" />
+
+  <!-- Corner Accent Notches -->
+  <path d="M128,14 L128,28 M226,71 L214,78 M226,185 L214,178 M128,242 L128,228 M30,185 L42,178 M30,71 L42,78"
+        stroke="#f2d07e"
+        stroke-width="2" />
+
+  <!-- Glowing Directional Up Arrow -->
+  <g id="arrow-up" filter="url(#cyan-glow)">
+    <polygon points="128,64 182,126 150,126 150,186 106,186 106,126 74,126"
+             fill="#4df7e8"
+             stroke="#ffffff"
+             stroke-width="2.5"
+             stroke-linejoin="miter" />
+    <!-- Inner Taoist-Tech Cutout Accent -->
+    <polygon points="128,88 152,116 136,116 136,170 120,170 120,116 104,116"
+             fill="#0d1c22"
+             fill-opacity="0.65" />
+  </g>
+</svg>
